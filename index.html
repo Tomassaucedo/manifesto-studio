@@ -4,47 +4,51 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Manifesto Studio</title>
-<meta name="claude:search" content="Portfolio de un estudio de fabricación de piezas e instalaciones en Barcelona, al estilo de las webs de estudios de diseño. Cuadrícula irregular de fotos de proyectos con pies pequeños. Fondo gris muy oscuro, texto pequeño, acento gris azulado y mucho aire.">
+<meta name="claude:search" content="Portfolio de un estudio de fabricación en Barcelona. Cada proyecto ocupa la pantalla completa con su foto y el título grande, uno tras otro al hacer scroll, como un lookbook. Al tocar uno se abre la ficha con fotos, vídeos y créditos. Fondo gris muy oscuro.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600&family=Unbounded:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE quiet and precise: a design studio's site, the work does the talking
-   IDEA a studio catalogue: uneven image grid with small captions, like a printed catalogue raisonné
+   IDEA a lookbook: each project a full-bleed spread with its title set large
    PICTURE the photographs themselves, large, with small captions
    COLOUR very dark grey ground, warm off-white ink, blue-tinted mid grey for numbers, links and the intro
    TYPE Familjen Grotesk 400/500 at small sizes, one larger size for the intro line only
-   LAYOUT fixed thin top bar; intro line; uneven 12-col image grid; info in columns; phone: single column */
+   LAYOUT transparent fixed bar over full-screen projects, one per screen with big title; then intro and info; info in columns; phone: single column */
 :root{color-scheme:dark;--bg:#1a1b1d;--ink:#eff0f0;--mute:#878b91;--line:#313439;--tile:#232529;--oli:#8f9aa8}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:14px/1.5 "Familjen Grotesk","Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 .in{padding-inline:max(2.4vw,16px)}
-.top{position:sticky;top:0;z-index:5;background:var(--bg);display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;padding-block:16px;align-items:center}
-.top .c{color:var(--mute)}
+.top{position:fixed;left:0;right:0;top:0;z-index:5;background:linear-gradient(rgba(0,0,0,.45),transparent);color:#fff;display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;padding-block:16px;align-items:center}
+.top .c{color:rgba(255,255,255,.75)}
 .top nav{display:flex;gap:18px;justify-content:flex-end;flex-wrap:wrap}
 .top a:hover,.top a:focus-visible,.top a.on{color:var(--oli);outline:none}
 .intro{padding-top:clamp(80px,14vh,160px);padding-bottom:clamp(56px,10vh,120px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
 .intro p{grid-column:1/span 7;margin:0;font-size:clamp(20px,2vw,26px);line-height:1.3;letter-spacing:-.01em;font-weight:400}
 .intro p span{color:var(--oli)}
 .lbl{color:var(--mute);margin:0 0 10px;font-size:13px;font-weight:400}
-/* grid: uneven gallery, small captions under each photo */
-.feed{padding-bottom:clamp(80px,14vh,160px)}
-#grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(40px,6vh,72px) 16px}
-.card{all:unset;cursor:pointer;display:block}
-.card.a{grid-column:1/span 8}.card.b{grid-column:10/span 3;align-self:end}
-.card.c{grid-column:2/span 4}.card.d{grid-column:7/span 6}
-.card.e{grid-column:4/span 6}
-.ph{position:relative;background:var(--tile);overflow:hidden;aspect-ratio:3/2}
-.card.b .ph,.card.c .ph{aspect-ratio:4/5}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 65%;transition:opacity .3s}
-.card:hover .ph img{opacity:.88}
-.ph i{position:absolute;left:10px;bottom:8px;font-style:normal;font-size:12px;color:var(--oli)}
-.card:focus-visible .ph{outline:1px solid var(--ink);outline-offset:3px}
-.cap{display:flex;justify-content:space-between;gap:12px;padding-top:8px;font-size:13px}
-.cap span:last-child{color:var(--mute);white-space:nowrap}
-.cap b{color:var(--oli);font-weight:400}
+/* full-screen projects, one per screen */
+html{scroll-snap-type:y proximity}
+.feed{padding:0}
+#grid{display:block}
+.card{all:unset;box-sizing:border-box;cursor:pointer;display:block;position:relative;height:100svh;min-height:520px;scroll-snap-align:start;overflow:hidden;background:#000;width:100%}
+.card .ph{position:absolute;inset:0}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+.card:hover .ph img{transform:scale(1.03)}
+.card .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.7))}
+.card .ph i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;color:#777;font-size:13px}
+.cap{position:absolute;left:max(2.4vw,16px);right:max(2.4vw,16px);bottom:clamp(24px,5vh,56px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 20px;align-items:end;color:#fff;z-index:1}
+.cap .n{font-size:14px;opacity:.75;padding-bottom:.55em}
+.cap h3{margin:0;font-size:clamp(30px,5vw,68px);line-height:1;letter-spacing:-.025em;font-weight:500;text-wrap:balance}
+.cap .m{font-size:14px;text-align:right;line-height:1.4;padding-bottom:.4em;opacity:.85}
+.cap .go{grid-column:2;font-size:14px;opacity:.85;border-bottom:1px solid rgba(255,255,255,.5);justify-self:start}
+.card:hover .go,.card:focus-visible .go{opacity:1;border-color:#fff}
+.card:focus-visible{outline:2px solid #fff;outline-offset:-6px}
+@media(max-width:760px){.cap{grid-template-columns:minmax(0,1fr)}.cap .m{text-align:left;grid-row:3}.cap .go{grid-column:1}.cap .n{padding:0}}
+@media(prefers-reduced-motion:reduce){.card .ph img{transition:none}html{scroll-snap-type:none}}
+.intro{padding:clamp(80px,14vh,160px) 0 clamp(40px,8vh,80px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
 /* info */
 .info{border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;padding-top:16px;padding-bottom:clamp(80px,14vh,160px)}
 .info .h{grid-column:1/span 3;color:var(--mute)}
@@ -91,7 +95,6 @@ footer .x{grid-column:1/span 3}footer .y{grid-column:4/span 5}footer .z{grid-col
 .drop{display:block;border:1px dashed var(--line);padding:14px;margin-top:20px;color:var(--mute);font-size:12px;cursor:pointer}
 .drop.over{border-color:var(--ink);color:var(--ink)}
 @media(max-width:760px){
- .card.a,.card.b,.card.c,.card.d,.card.e{grid-column:1/-1}
  .top{grid-template-columns:1fr auto}.top .c{display:none}
  .intro p,.info .h,.info .t,.info .m,.facts,.pics{grid-column:1/-1}
  footer .x,footer .y,footer .z{grid-column:1/-1;text-align:left}
@@ -105,15 +108,14 @@ footer .x{grid-column:1/span 3}footer .y{grid-column:4/span 5}footer .z{grid-col
   <span class="c">Fabricación e instalaciones, Barcelona</span>
   <nav><a href="#trabajos">Trabajos</a><a href="#info">Información</a><a href="#contacto">Contacto</a></nav>
 </header>
-<div class="note in">Borrador. En cada proyecto puedes arrastrar fotos para ver cómo queda; se guardan solo en este navegador.</div>
 
 <main>
-  <section class="intro in">
-    <p>Fabrico piezas a medida para marcas, agencias y eventos. <span>Tiendas efímeras, escenografía, mobiliario e instalaciones, del plano al montaje.</span></p>
-  </section>
 
   <section class="feed in" id="trabajos" aria-label="Trabajos"><div id="grid"></div></section>
 
+  <section class="intro in" aria-label="Presentación">
+    <p>Fabrico piezas a medida para marcas, agencias y eventos. <span>Tiendas efímeras, escenografía, mobiliario e instalaciones, del plano al montaje.</span></p>
+  </section>
   <section class="info in" id="info">
     <div class="h">Información</div>
     <div class="t">
@@ -182,9 +184,9 @@ async function load(){
 function render(){
   $('#grid').innerHTML=P.map((p,i)=>{
     const u=urls[p.id][0];
-    return `<button class="card ${p.sz}" type="button" data-id="${p.id}" aria-label="${esc(p.t)}">
-      <div class="ph">${u?`<img src="${esc(u)}" alt="" loading="lazy">`:'<i>Foto pendiente</i>'}</div>
-      <div class="cap"><span><b>${pad(i)}</b>  ${esc(p.t)}</span><span>${esc([p.l,p.y].filter(Boolean).join(', '))}</span></div>
+    return `<button class="card" type="button" data-id="${p.id}" aria-label="${esc(p.t)}">
+      <div class="ph">${u?`<img src="${esc(u)}" alt="" ${i?'loading="lazy"':''}>`:'<i>Foto pendiente</i>'}</div>
+      <div class="cap"><span class="n">${pad(i)} / ${String(P.length).padStart(2,'0')}</span><h3>${esc(p.t)}</h3><span class="m">${esc(p.c||'')}<br>${esc([p.l,p.y].filter(Boolean).join(', '))}</span><span class="go">Ver proyecto</span></div>
     </button>`}).join('');
 }
 let cur=null;
