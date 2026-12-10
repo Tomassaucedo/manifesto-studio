@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manifesto Studio</title>
+<meta name="claude:search" content="Portfolio de un estudio de fabricación de piezas e instalaciones en Barcelona, al estilo de las webs de estudios de diseño. Cuadrícula irregular de fotos de proyectos con pies pequeños. Fondo gris muy oscuro, texto pequeño, acento gris azulado y mucho aire.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600&family=Unbounded:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE quiet and precise: a design studio's site, the work does the talking
+   IDEA a studio catalogue: uneven image grid with small captions, like a printed catalogue raisonné
+   PICTURE the photographs themselves, large, with small captions
+   COLOUR very dark grey ground, warm off-white ink, blue-tinted mid grey for numbers, links and the intro
+   TYPE Familjen Grotesk 400/500 at small sizes, one larger size for the intro line only
+   LAYOUT fixed thin top bar; intro line; uneven 12-col image grid; info in columns; phone: single column */
+:root{color-scheme:dark;--bg:#1a1b1d;--ink:#eff0f0;--mute:#878b91;--line:#313439;--tile:#232529;--oli:#8f9aa8}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 "Familjen Grotesk","Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.in{padding-inline:max(2.4vw,16px)}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;padding-block:16px;align-items:center}
+.top .c{color:var(--mute)}
+.top nav{display:flex;gap:18px;justify-content:flex-end;flex-wrap:wrap}
+.top a:hover,.top a:focus-visible,.top a.on{color:var(--oli);outline:none}
+.intro{padding-top:clamp(80px,14vh,160px);padding-bottom:clamp(56px,10vh,120px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.intro p{grid-column:1/span 7;margin:0;font-size:clamp(20px,2vw,26px);line-height:1.3;letter-spacing:-.01em;font-weight:400}
+.intro p span{color:var(--oli)}
+.lbl{color:var(--mute);margin:0 0 10px;font-size:13px;font-weight:400}
+/* grid: uneven gallery, small captions under each photo */
+.feed{padding-bottom:clamp(80px,14vh,160px)}
+#grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(40px,6vh,72px) 16px}
+.card{all:unset;cursor:pointer;display:block}
+.card.a{grid-column:1/span 8}.card.b{grid-column:10/span 3;align-self:end}
+.card.c{grid-column:2/span 4}.card.d{grid-column:7/span 6}
+.card.e{grid-column:4/span 6}
+.ph{position:relative;background:var(--tile);overflow:hidden;aspect-ratio:3/2}
+.card.b .ph,.card.c .ph{aspect-ratio:4/5}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 65%;transition:opacity .3s}
+.card:hover .ph img{opacity:.88}
+.ph i{position:absolute;left:10px;bottom:8px;font-style:normal;font-size:12px;color:var(--oli)}
+.card:focus-visible .ph{outline:1px solid var(--ink);outline-offset:3px}
+.cap{display:flex;justify-content:space-between;gap:12px;padding-top:8px;font-size:13px}
+.cap span:last-child{color:var(--mute);white-space:nowrap}
+.cap b{color:var(--oli);font-weight:400}
+/* info */
+.info{border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;padding-top:16px;padding-bottom:clamp(80px,14vh,160px)}
+.info .h{grid-column:1/span 3;color:var(--mute)}
+.info .t{grid-column:4/span 5}
+.info .t p{margin:0 0 1em;max-width:56ch}
+.info .m{grid-column:10/span 3}
+.info ul{list-style:none;margin:0;padding:0}
+footer{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;padding-block:16px 24px;border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+footer .x{grid-column:1/span 3}footer .y{grid-column:4/span 5}footer .z{grid-column:10/span 3;text-align:right}
+.note{font-size:12px;color:var(--mute);padding-block:8px;border-bottom:1px solid var(--line)}
+/* project sheet */
+.sheet{position:fixed;inset:0;background:var(--bg);z-index:10;overflow-y:auto;display:none}
+.sheet.on{display:block}
+.sbar{position:sticky;top:0;background:var(--bg);display:grid;grid-template-columns:1fr 1fr auto;gap:16px;padding-block:16px;z-index:2;align-items:center}
+.sbar h2{margin:0;font-size:14px;font-weight:500}
+.home{display:inline-flex;flex-direction:column;align-items:center;justify-self:start;line-height:.9;font-family:Unbounded,"Familjen Grotesk",sans-serif;letter-spacing:-.02em}
+.home .l1{font-size:17px;font-weight:500}
+.home .l2{font-size:11px;font-weight:400;margin-top:1px;letter-spacing:.01em}
+.home:hover,.home:focus-visible{color:var(--oli);outline:none}
+@media(max-width:760px){.sbar{grid-template-columns:1fr auto}.sbar h2{display:none}}
+.lnk{all:unset;cursor:pointer;font-size:14px;padding:6px 0;min-height:24px}
+.lnk:hover,.lnk:focus-visible{color:var(--oli)}
+.sgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;padding-top:24px;padding-bottom:64px}
+.facts{grid-column:1/span 3;font-size:13px}
+.facts dl{margin:0}
+.facts dl div{padding:6px 0;border-top:1px solid var(--line)}
+.facts dt{color:var(--mute)}
+.facts dd{margin:0}
+.ptxt{margin-top:20px}
+.ptxt p{margin:0 0 1em}
+.pics{grid-column:4/span 9;display:grid;gap:16px}
+.pics figure{margin:0;background:var(--tile);aspect-ratio:3/2;position:relative}
+.pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.pics .vid{aspect-ratio:16/9;background:#000}
+.pics .vid.ig{aspect-ratio:auto;height:min(82vh,780px);max-width:520px;width:100%;justify-self:center}
+.pics .vid iframe,.pics .vid video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000}
+.play{all:unset;cursor:pointer;position:absolute;inset:0;display:grid;place-items:center}
+.play img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.7}
+.play span{position:relative;background:var(--ink);color:var(--bg);font-size:13px;padding:10px 16px;border-radius:999px}
+.play:hover span,.play:focus-visible span{background:var(--oli)}
+.vlink{font-size:13px;color:var(--mute);margin-top:-8px}
+.vlink:hover{color:var(--ink)}
+.pics .none{display:grid;place-items:center;color:var(--mute);font-size:13px}
+.drop{display:block;border:1px dashed var(--line);padding:14px;margin-top:20px;color:var(--mute);font-size:12px;cursor:pointer}
+.drop.over{border-color:var(--ink);color:var(--ink)}
+@media(max-width:760px){
+ .card.a,.card.b,.card.c,.card.d,.card.e{grid-column:1/-1}
+ .top{grid-template-columns:1fr auto}.top .c{display:none}
+ .intro p,.info .h,.info .t,.info .m,.facts,.pics{grid-column:1/-1}
+ footer .x,footer .y,footer .z{grid-column:1/-1;text-align:left}
+}
+@media(prefers-reduced-motion:reduce){.ph img{transition:none}}
+</style>
+</head>
+<body>
+<header class="top in">
+  <a href="#" class="home" aria-label="Manifesto Studio, inicio"><span class="l1">manifesto</span><span class="l2">studio</span></a>
+  <span class="c">Fabricación e instalaciones, Barcelona</span>
+  <nav><a href="#trabajos">Trabajos</a><a href="#info">Información</a><a href="#contacto">Contacto</a></nav>
+</header>
+<div class="note in">Borrador. En cada proyecto puedes arrastrar fotos para ver cómo queda; se guardan solo en este navegador.</div>
+
+<main>
+  <section class="intro in">
+    <p>Fabrico piezas a medida para marcas, agencias y eventos. <span>Tiendas efímeras, escenografía, mobiliario e instalaciones, del plano al montaje.</span></p>
+  </section>
+
+  <section class="feed in" id="trabajos" aria-label="Trabajos"><div id="grid"></div></section>
+
+  <section class="info in" id="info">
+    <div class="h">Información</div>
+    <div class="t">
+      <p>Manifesto Studio es el estudio-taller de Tomás Saucedo en Barcelona. Fabrica para marcas y agencias de producción: tiendas pop-up, displays, mobiliario y piezas especiales.</p>
+      <p>Se ocupa del proceso completo: despiece, cálculo, elección de materiales y acabados, producción y montaje en sitio.</p>
+    </div>
+    <div class="m">
+      <p class="lbl">Materiales</p>
+      <ul><li>MDF y tableros</li><li>Metacrilato</li><li>Corian</li><li>Tricoya</li><li>Corte CNC</li><li>Vinilo</li><li>Cerámica</li><li>Tapicería</li></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="in" id="contacto">
+  <span class="x">Manifesto Studio · Tomás Saucedo</span>
+  <span class="y">Barcelona · Correo e Instagram por añadir</span>
+  <span class="z">© 2026</span>
+</footer>
+
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="sbar in"><a href="#" class="home" aria-label="Manifesto Studio, inicio"><span class="l1">manifesto</span><span class="l2">studio</span></a><h2 id="dTitle"></h2><button class="lnk" id="close" type="button">Cerrar</button></div>
+  <div class="sgrid in">
+    <div class="facts">
+      <dl id="facts"></dl>
+      <div class="ptxt" id="text"></div>
+      <label class="drop" id="drop" for="file">Arrastra fotos aquí o haz clic para elegirlas</label>
+      <input type="file" id="file" accept="image/*" multiple hidden>
+      <button class="lnk" id="clear" type="button" style="margin-top:8px;color:var(--mute)">Quitar mis fotos</button>
+    </div>
+    <div class="pics" id="pics"></div>
+  </div>
+</div>
+
+<script>
+{
+const P=[
+ {id:'balon-barca',t:'Balón gigante, FC Barcelona × Tyler, the Creator',c:'Nike, Spotify, FC Barcelona',y:'2026',l:'Barcelona',sz:'a',
+  f:[['Lugar','(The) Creator’s Àgora, Carrer de Boters 4'],['Pieza','Balón de Ø 1,80 m'],['Material','Polipiel sobre espuma, piezas cortadas a láser']],
+  x:['Balón de fútbol gigante fabricado para el espacio que FC Barcelona, Nike y Spotify abrieron en el Gòtic con motivo del Clásico con la camiseta de Tyler, the Creator.'],fotos:['fotos/balon-barca/1.jpg','fotos/balon-barca/2.jpg','fotos/balon-barca/3.jpg']},
+ {id:'ysl-ibiza',t:'YSL Beauté Ibiza',c:'Oficina AM',y:'',l:'Ibiza',sz:'b',f:[],x:[],video:'https://www.instagram.com/p/DbKzFTUqoXq/',fotos:['fotos/ysl-ibiza/01.jpg','fotos/ysl-ibiza/02.jpg','fotos/ysl-ibiza/03.jpg','fotos/ysl-ibiza/04.jpg','fotos/ysl-ibiza/05.jpg','fotos/ysl-ibiza/06.jpg','fotos/ysl-ibiza/07.jpg','fotos/ysl-ibiza/08.jpg','fotos/ysl-ibiza/09.jpg','fotos/ysl-ibiza/historia-1.jpg','fotos/ysl-ibiza/historia-2.jpg','fotos/ysl-ibiza/historia-3.jpg']},
+ {id:'ysl-lisboa',t:'YSL Beauté Lisboa',c:'Oficina AM',y:'',l:'Lisboa',sz:'c',f:[],x:[],fotos:['fotos/ysl-lisboa/01.jpg','fotos/ysl-lisboa/02.jpg','fotos/ysl-lisboa/03.jpg','fotos/ysl-lisboa/04.jpg','fotos/ysl-lisboa/05.jpg','fotos/ysl-lisboa/06.jpg','fotos/ysl-lisboa/07.jpg','fotos/ysl-lisboa/08.jpg','fotos/ysl-lisboa/09.jpg','fotos/ysl-lisboa/10.jpg','fotos/ysl-lisboa/11.jpg','fotos/ysl-lisboa/12.jpg','fotos/ysl-lisboa/13.jpg','fotos/ysl-lisboa/14.jpg','fotos/ysl-lisboa/15.jpg','fotos/ysl-lisboa/16.jpg','fotos/ysl-lisboa/17.jpg','fotos/ysl-lisboa/18.jpg','fotos/ysl-lisboa/19.jpg','fotos/ysl-lisboa/20.jpg','fotos/ysl-lisboa/21.jpg']},
+ {id:'levis-primavera',t:'Levi’s pop-up store, Primavera Sound',c:'Oficina AM',y:'',l:'Barcelona',sz:'d',f:[],x:[],fotos:['fotos/levis-primavera/01.jpg','fotos/levis-primavera/02.jpg','fotos/levis-primavera/03.jpg','fotos/levis-primavera/04.jpg','fotos/levis-primavera/05.jpg','fotos/levis-primavera/06.jpg','fotos/levis-primavera/07.jpg','fotos/levis-primavera/08.jpg','fotos/levis-primavera/09.jpg','fotos/levis-primavera/10.jpg','fotos/levis-primavera/11.jpg','fotos/levis-primavera/12.jpg','fotos/levis-primavera/13.jpg','fotos/levis-primavera/14.jpg','fotos/levis-primavera/15.jpg','fotos/levis-primavera/16.jpg','fotos/levis-primavera/17.jpg','fotos/levis-primavera/18.jpg','fotos/levis-primavera/19.jpg','fotos/levis-primavera/terraza.jpg']},
+ {id:'bayer-capsula',t:'Bayer, The Capsule of Knowledge',c:'Bayer',y:'2024',l:'Barcelona',sz:'c',f:[],x:[],video:'https://www.instagram.com/p/C1uJZk6qgVM/',fotos:['fotos/bayer-capsula/01.jpg','fotos/bayer-capsula/02.jpg','fotos/bayer-capsula/03.jpg','fotos/bayer-capsula/04.jpg','fotos/bayer-capsula/05.jpg','fotos/bayer-capsula/06.jpg','fotos/bayer-capsula/07.jpg','fotos/bayer-capsula/08.jpg','fotos/bayer-capsula/09.jpg']},
+ {id:'ebay-spot',t:'eBay, spot de TV',c:'eBay',y:'2025',l:'',sz:'d',f:[],x:[],video:'https://www.instagram.com/p/DLkYgj8qYWD/',fotos:['fotos/ebay-spot/01.jpg','fotos/ebay-spot/02.jpg','fotos/ebay-spot/03.jpg','fotos/ebay-spot/04.jpg','fotos/ebay-spot/05.jpg','fotos/ebay-spot/06.jpg','fotos/ebay-spot/07.jpg','fotos/ebay-spot/08.jpg','fotos/ebay-spot/09.jpg','fotos/ebay-spot/10.jpg','fotos/ebay-spot/11.jpg','fotos/ebay-spot/12.jpg']},
+ {id:'technal',t:'Technal, spot de TV',c:'Technal',y:'2023',l:'',sz:'d',f:[['Rol','Props master'],['Agencia','Angstrom'],['Producción','15 Août · Skills Prod']],x:[],video:'https://www.instagram.com/p/CsJSoMgrFjg/',fotos:['fotos/technal/01.jpg','fotos/technal/02.jpg','fotos/technal/03.jpg','fotos/technal/04.jpg','fotos/technal/05.jpg','fotos/technal/06.jpg','fotos/technal/07.jpg','fotos/technal/08.jpg','fotos/technal/09.jpg','fotos/technal/10.jpg','fotos/technal/11.jpg','fotos/technal/12.jpg','fotos/technal/13.jpg','fotos/technal/14.jpg']},
+ {id:'berluti',t:'Berluti × Bang & Olufsen',c:'Berluti, Bang & Olufsen',y:'2021',l:'La Fábrica, Sant Just Desvern',sz:'c',f:[['Rol','Asistente de dirección de arte'],['Agencia','B-Reel'],['Producción','Skills Prod']],x:[],video:['https://www.instagram.com/p/CQIyj4uDARD/','https://www.instagram.com/p/CQIyTs_KfBk/','https://www.instagram.com/p/CQIzTW7KoFC/'],fotos:['fotos/berluti/01.jpg','fotos/berluti/02.jpg','fotos/berluti/03.jpg','fotos/berluti/04.jpg','fotos/berluti/05.jpg','fotos/berluti/06.jpg','fotos/berluti/07.jpg','fotos/berluti/08.jpg','fotos/berluti/09.jpg','fotos/berluti/10.jpg','fotos/berluti/11.jpg','fotos/berluti/12.jpg']},
+ {id:'decathlon',t:'Decathlon, spot',c:'Decathlon',y:'2025',l:'Barcelona',sz:'b',f:[['Rol','Props master'],['Producción','Kids Paris · Skills Prod']],x:[],video:'https://www.instagram.com/p/DSZ8J0NEYAG/',fotos:['fotos/decathlon/01.jpg','fotos/decathlon/02.jpg','fotos/decathlon/03.jpg','fotos/decathlon/04.jpg','fotos/decathlon/05.jpg','fotos/decathlon/06.jpg','fotos/decathlon/07.jpg']},
+ {id:'polo-ralph-lauren',t:'Polo Red, Ralph Lauren Fragrances',c:'Ralph Lauren',y:'2025',l:'',sz:'d',f:[['Rol','Props master'],['Producción','Flaca Films']],x:[],video:'https://www.youtube.com/watch?v=pBYVa_fOVi0',fotos:['fotos/polo-ralph-lauren/01.jpg','fotos/polo-ralph-lauren/02.jpg','fotos/polo-ralph-lauren/03.jpg']},
+ {id:'unode50-pedrera',t:'UNOde50 en La Pedrera',c:'Oficina AM',y:'',l:'Barcelona',sz:'e',f:[],x:[]}
+];
+const $=q=>document.querySelector(q);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=i=>String(i+1).padStart(2,'0');
+const urls={};
+let db=null;
+function openDB(){return new Promise(r=>{try{const q=indexedDB.open('portfolio-tomas',1);q.onupgradeneeded=()=>q.result.createObjectStore('fotos',{autoIncrement:true});q.onsuccess=()=>{db=q.result;r()};q.onerror=()=>r()}catch(e){r()}})}
+function all(){return new Promise(r=>{if(!db)return r([]);try{const out=[];const c=db.transaction('fotos').objectStore('fotos').openCursor();c.onsuccess=()=>{const k=c.result;if(k){out.push({k:k.key,...k.value});k.continue()}else r(out)};c.onerror=()=>r([])}catch(e){r([])}})}
+function add(id,blob){return new Promise(r=>{if(!db)return r();try{const t=db.transaction('fotos','readwrite');t.objectStore('fotos').add({id,blob});t.oncomplete=r;t.onerror=r}catch(e){r()}})}
+async function clear(id){if(!db)return;const rows=(await all()).filter(x=>x.id===id);await new Promise(r=>{try{const t=db.transaction('fotos','readwrite');rows.forEach(x=>t.objectStore('fotos').delete(x.k));t.oncomplete=r;t.onerror=r}catch(e){r()}})}
+async function load(){
+  Object.values(urls).flat().forEach(u=>{if(u.startsWith('blob:'))URL.revokeObjectURL(u)});
+  P.forEach(p=>urls[p.id]=(p.fotos||[]).slice());
+  (await all()).forEach(x=>{if(urls[x.id])urls[x.id].push(URL.createObjectURL(x.blob))});
+}
+function render(){
+  $('#grid').innerHTML=P.map((p,i)=>{
+    const u=urls[p.id][0];
+    return `<button class="card ${p.sz}" type="button" data-id="${p.id}" aria-label="${esc(p.t)}">
+      <div class="ph">${u?`<img src="${esc(u)}" alt="" loading="lazy">`:'<i>Foto pendiente</i>'}</div>
+      <div class="cap"><span><b>${pad(i)}</b>  ${esc(p.t)}</span><span>${esc([p.l,p.y].filter(Boolean).join(', '))}</span></div>
+    </button>`}).join('');
+}
+let cur=null;
+function pics(){
+  const u=urls[cur.id];
+  const vids=[].concat(cur.video||[]);
+  const vid=vids.map((v,n)=>{const yt=v.match(/(?:youtu\.be\/|v=)([\w-]{11})/);const kind=yt?'yt':/instagram\.com/.test(v)?'ig':'mp4';
+    const src=yt?`https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1&rel=0`:kind==='ig'?v.split('?')[0].replace(/\/?$/,'/')+'embed/':v;
+    const poster=u[n]||u[0]||'';const where=kind==='yt'?'YouTube':kind==='ig'?'Instagram':'';
+    return `<figure class="vid ${kind}" data-src="${esc(src)}" data-kind="${kind}"><button class="play" type="button" aria-label="Reproducir vídeo">${poster?`<img src="${esc(poster)}" alt="">`:''}<span>▶ Ver vídeo${vids.length>1?' '+(n+1):''}</span></button></figure>${where?`<a class="vlink" href="${esc(v)}" target="_blank" rel="noopener">Abrir en ${where} ↗</a>`:''}`}).join('');
+  $('#pics').innerHTML=vid+(u.length?u.map((s,i)=>`<figure><img src="${esc(s)}" alt="${esc(cur.t)}, foto ${i+1}"></figure>`).join(''):'<figure class="none">Todavía no hay fotos de este proyecto</figure>');
+}
+function show(id){
+  cur=P.find(p=>p.id===id);
+  $('#dTitle').textContent=cur.t;
+  const facts=[['Cliente',cur.c],['Lugar',cur.l],['Año',cur.y],...cur.f].filter(r=>r[1]);
+  $('#facts').innerHTML=facts.map(r=>`<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('');
+  $('#text').innerHTML=cur.x.map(t=>`<p>${esc(t)}</p>`).join('');
+  pics();$('#sheet').classList.add('on');document.body.style.overflow='hidden';$('#sheet').scrollTop=0;$('#close').focus();
+}
+function hide(){$('#sheet').classList.remove('on');document.body.style.overflow=''}
+function route(){const h=location.hash.slice(1);if(P.some(p=>p.id===h))show(h);else hide()}
+async function take(files){for(const f of files)if(f.type.startsWith('image/'))await add(cur.id,f);await load();render();pics()}
+const clearHash=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){try{location.hash=''}catch(_){}}};
+const open=e=>{const c=e.target.closest('[data-id]');if(c)show(c.dataset.id)};
+$('#grid').addEventListener('click',open);
+$('#close').addEventListener('click',hide);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sheet').classList.contains('on'))$('#close').click()});
+$('#file').addEventListener('change',e=>{take([...e.target.files]);e.target.value=''});
+const d=$('#drop');
+['dragenter','dragover'].forEach(n=>d.addEventListener(n,e=>{e.preventDefault();d.classList.add('over')}));
+['dragleave','drop'].forEach(n=>d.addEventListener(n,()=>d.classList.remove('over')));
+d.addEventListener('drop',e=>{e.preventDefault();take([...e.dataTransfer.files])});
+$('#pics').addEventListener('click',e=>{const b=e.target.closest('.play');if(!b)return;const f=b.parentElement;const src=f.dataset.src;f.innerHTML=f.dataset.kind==='mp4'?`<video src="${esc(src)}" controls autoplay playsinline></video>`:`<iframe src="${esc(src)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="Vídeo"></iframe>`});
+$('#clear').addEventListener('click',async()=>{await clear(cur.id);await load();render();pics()});
+document.querySelectorAll('.home').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();hide();window.scrollTo(0,0)}));
+P.forEach(p=>urls[p.id]=(p.fotos||[]).slice());render();
+openDB().then(load).then(render);
+document.querySelectorAll('nav a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();hide();const t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth'})}));
+}
+</script>
+</body>
+</html>
